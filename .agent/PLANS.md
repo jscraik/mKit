@@ -5,11 +5,10 @@
 
 All significant implementation plans MUST use task graphs with explicit dependencies.
 
-Validation command:
-
-```bash
-python3 /Users/jamiecraik/.codex/scripts/plan-graph-lint.py .agent/PLANS.md
-```
+Give each task a unique ID within its plan. Every `depends_on` ID must name
+a task in that plan. Check that no dependency chain returns to its starting
+task. For an optional `external_dep`, open the referenced plan and verify the
+task there. If the plan is unavailable, record the dependency as unverified.
 
 Valid sample plan:
 
